@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1e1e2e">
 <title>Bibek Tripathy</title>
 <meta name="description" content="Bibek Tripathy — Computer Science student at VIT Vellore building backend systems, cloud infrastructure and security tooling.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,26 +13,26 @@
   (function () {
     try {
       var saved = localStorage.getItem("theme");
-      var system = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", saved || system);
+      document.documentElement.setAttribute("data-theme", saved || "dark");
     } catch (e) {}
   })();
 </script>
 <style>
   :root {
-    --bg: #10131c;
-    --surface: #171b27;
-    --surface-2: #1e2331;
-    --line: #2a3040;
-    --line-soft: #202636;
-    --ink: #e8eaf2;
-    --ink-2: #a7aec4;
-    --ink-3: #727b94;
-    --accent: #8d9bfb;
-    --accent-soft: rgba(141, 155, 251, 0.13);
-    --brass: #e3a765;
-    --brass-soft: rgba(227, 167, 101, 0.13);
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    /* Catppuccin Mocha */
+    --bg: #1e1e2e;          /* base */
+    --surface: #181825;     /* mantle */
+    --surface-2: #313244;   /* surface0 */
+    --line: #45475a;        /* surface1 */
+    --line-soft: #313244;   /* surface0 */
+    --ink: #cdd6f4;         /* text */
+    --ink-2: #bac2de;       /* subtext1 */
+    --ink-3: #a6adc8;       /* subtext0 */
+    --accent: #b4befe;      /* lavender */
+    --accent-soft: rgba(180, 190, 254, 0.14);
+    --brass: #fab387;       /* peach */
+    --brass-soft: rgba(250, 179, 135, 0.13);
+    --shadow: 0 1px 2px rgba(17, 17, 27, 0.5); /* crust */
     --display: "Space Grotesk", system-ui, sans-serif;
     --body: "Public Sans", system-ui, sans-serif;
   }
@@ -138,12 +139,13 @@
   .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line-soft); border: 1px solid var(--line-soft); border-radius: 14px; overflow: hidden; }
   .project { background: var(--surface); padding: 26px 26px 24px; display: flex; flex-direction: column; gap: 13px; }
   .project:hover { background: var(--surface-2); }
+  .project:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .project h3 { font-family: var(--display); font-size: 19.5px; font-weight: 600; letter-spacing: -0.015em; }
   .project .wip { font-size: 12.5px; color: var(--brass); background: var(--brass-soft); padding: 2px 9px; border-radius: 999px; margin-left: 9px; vertical-align: 3px; font-weight: 500; }
   .project p { font-size: 15px; color: var(--ink-2); }
   .stack { display: flex; flex-wrap: wrap; gap: 6px; }
   .stack span { font-size: 12.5px; color: var(--ink-3); background: var(--surface-2); border: 1px solid var(--line-soft); padding: 2px 9px; border-radius: 7px; }
-  :root[data-theme="light"] .project:hover .stack span { background: var(--surface); }
+  .project:hover .stack span { background: var(--surface); }
   .project .go { margin-top: auto; padding-top: 4px; display: flex; gap: 18px; font-size: 14.5px; }
   .project .go a { color: var(--accent); text-decoration: none; font-weight: 500; }
   .project .go a:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -260,6 +262,26 @@
     <div class="projects">
 
       <article class="project">
+        <h3>SecOps Pipeline</h3>
+        <p>A commit quarantine gateway that sits in the git push path. It holds every push in a throwaway repo, runs secrets, dependency, IaC and commit-signature scanners in parallel, and lets a YAML policy release it upstream, block it or hold it for a reviewer. Every decision goes into a hash-chained audit log, and held pushes are reviewed from a web dashboard.</p>
+        <div class="stack"><span>Go</span><span>React</span><span>Tailwind CSS</span><span>Docker</span><span>Git internals</span><span>DevSecOps</span></div>
+        <div class="go">
+          <a href="https://secopspipeline.bibektripathy.com" target="_blank" rel="noopener">Live demo</a>
+          <a href="https://github.com/BibekTripathy/SecOpsPipeline" target="_blank" rel="noopener">Code</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <h3>shrt URL Shortener</h3>
+        <p>A URL shortener with accounts, per-link click analytics, QR codes, custom domains, scoped API keys and a command-line client. Links are checked for malware when created and on a schedule, accounts support two-factor sign-in, and a Go redirector serves cached redirects without touching the Python backend.</p>
+        <div class="stack"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Redis</span><span>React</span><span>TypeScript</span><span>Go</span></div>
+        <div class="go">
+          <a href="https://s.bibektripathy.com" target="_blank" rel="noopener">Live</a>
+          <a href="https://github.com/BibekTripathy/urlShortener" target="_blank" rel="noopener">Code</a>
+        </div>
+      </article>
+
+      <article class="project">
         <h3>Cloud Workflow Validator</h3>
         <p>A static analyser for GitHub Actions workflows, Dockerfiles and Terraform. It parses each format into one shared dependency graph, finds structural and semantic problems, and gives a deploy verdict with a fix for every issue — without running anything.</p>
         <div class="stack"><span>Python</span><span>FastAPI</span><span>React</span><span>TypeScript</span><span>Graph algorithms</span></div>
@@ -300,38 +322,11 @@
       </article>
 
       <article class="project">
-        <h3>QtPlantly</h3>
-        <p>A cross-platform desktop app for monitoring plant health and status, with a local database behind a native Qt interface.</p>
-        <div class="stack"><span>C++</span><span>Qt</span><span>SQLite</span></div>
-        <div class="go">
-          <a href="https://github.com/BibekTripathy/QtPlantly" target="_blank" rel="noopener">Code</a>
-        </div>
-      </article>
-
-      <article class="project">
-        <h3>LedgeLite</h3>
-        <p>A terminal personal finance tracker that records transactions and keeps balances consistent across sessions with efficient SQLite-backed persistence.</p>
-        <div class="stack"><span>C++</span><span>SQLite</span></div>
-        <div class="go">
-          <a href="https://github.com/FelicityIris/LedgeLite" target="_blank" rel="noopener">Code</a>
-        </div>
-      </article>
-
-      <article class="project">
         <h3>PortScanner<span class="wip">In development</span></h3>
         <p>A modular network monitoring tool that scans for open ports and correlates each one with the system process holding it.</p>
         <div class="stack"><span>Python</span><span>Networking</span><span>Linux</span></div>
         <div class="go">
           <a href="https://github.com/BibekTripathy/portScanner" target="_blank" rel="noopener">Code</a>
-        </div>
-      </article>
-
-      <article class="project">
-        <h3>SecOps Pipeline<span class="wip">In development</span></h3>
-        <p>A DevSecOps gateway that sits in the git push path: it holds incoming commits in quarantine, runs secret, dependency, SAST and IaC scanners in parallel, and releases commits upstream only once a policy engine approves them.</p>
-        <div class="stack"><span>Go</span><span>Docker</span><span>Git internals</span><span>DevSecOps</span></div>
-        <div class="go">
-          <a href="https://github.com/BibekTripathy/SecOpsPipeline" target="_blank" rel="noopener">Code</a>
         </div>
       </article>
 
